@@ -69,6 +69,7 @@ function Hero() {
     paragraph: 'Exterior windows, interior glass, and screens for Nashville-area homes.',
     primaryAction: { label: 'Get a free quote', href: '/contact' },
     secondaryAction: { label: phone, href: tel },
+    trustBadges: ['Licensed & insured', 'Locally owned & operated', '7-day satisfaction guarantee'],
   }
 
   return <section className="hero relative isolate min-h-[100svh] overflow-hidden bg-slate-950 text-white">
@@ -77,8 +78,10 @@ function Hero() {
       <div className="eyebrow hero-eyebrow"><span className="eyebrow-dot"/>{heroContent.eyebrow}</div>
       <h1>{heroContent.headlineLines.map((line, index) => <span className="hero-line-mask" key={`${line}-${index}`}><span className={`hero-headline-line${index === 1 ? ' hero-headline-accent' : ''}`}>{line}</span></span>)}</h1>
       <p className="hero-lede">{heroContent.paragraph}</p>
+      <div className="hero-badges" aria-label="Company credentials">{heroContent.trustBadges.map((badge, index) => <span className="hero-badge" key={badge}><span className="hero-badge-mark" aria-hidden="true">{index === 0 ? '✓' : '✦'}</span>{badge}</span>)}</div>
       <div className="hero-actions">
         <Link className="btn hero-action" to={heroContent.primaryAction.href}><span>{heroContent.primaryAction.label}</span><span aria-hidden="true">↗</span></Link>
+        <a className="hero-call-button hero-action" href={heroContent.secondaryAction.href}><span aria-hidden="true">☎</span><span>{heroContent.secondaryAction.label}</span></a>
       </div>
     </div></div>
   </section>
