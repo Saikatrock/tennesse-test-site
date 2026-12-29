@@ -8,6 +8,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import './index.css'
 import { phone, tel, email, book, google, services, areas, reviews, faqs } from './data'
+import IntroSplash from './IntroSplash'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 let lenis
@@ -173,6 +174,7 @@ function Home() {
     return () => node?.removeEventListener('load', refresh, true)
   }, [])
   return <div className="home-motion-root" ref={root}>
+    <IntroSplash/>
     <Hero/>
     <Reveal><div className="trust-strip"><div className="wrap trust-inner"><span>THE CLEAR CHOICE IN MIDDLE TENNESSEE</span><b>Licensed &amp; insured</b><i/><b>Locally owned &amp; operated</b><i/><b>Google Business Profile verified</b><i/><b>7-day satisfaction guarantee</b></div></div></Reveal>
     <Reveal><Section id="services" kicker="A clearer view starts here" title={<>Clean glass.<br/><em>Good as new.</em></>} className="services-section"><div className="section-intro"><p>From the first pane to the last detail, our local crew brings care, consistency, and a little more sunshine into every space.</p></div><ServiceCards/><div className="services-end"><Link className="text-link" to="/services">Explore all services <span>↗</span></Link></div></Section></Reveal>
